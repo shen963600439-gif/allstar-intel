@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Star 市场情报系统</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f5f5f3;--bg3:#efefec;
+  --text:#1a1a1a;--text2:#6b6b6b;--text3:#a0a0a0;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.2);
+  --blue-bg:#E6F1FB;--blue-text:#0C447C;
+  --green-bg:#E1F5EE;--green-text:#085041;
+  --amber-bg:#FAEEDA;--amber-text:#633806;
+  --red-bg:#FCEBEB;--red-text:#791F1F;
+  --gray-bg:#F1EFE8;--gray-text:#444441;
+  --radius:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1e1e1e;--bg2:#2a2a2a;--bg3:#333333;
+    --text:#e8e8e8;--text2:#a0a0a0;--text3:#666666;
+    --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.2);
+    --blue-bg:#0c2d4a;--blue-text:#85B7EB;
+    --green-bg:#0a2e1e;--green-text:#5DCAA5;
+    --amber-bg:#2e1f06;--amber-text:#FAC775;
+    --red-bg:#2e0f0f;--red-text:#F09595;
+    --gray-bg:#2a2a2a;--gray-text:#B4B2A9;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;color:var(--text);background:var(--bg3);min-height:100vh}
+.app{display:flex;min-height:100vh}
+.sidebar{width:220px;min-width:220px;background:var(--bg);border-right:0.5px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.sidebar-brand{padding:20px 16px 12px;border-bottom:0.5px solid var(--border)}
+.sidebar-brand-title{font-size:16px;font-weight:600;letter-spacing:-.3px}
+.sidebar-brand-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.nav-section{font-size:10px;color:var(--text3);padding:16px 16px 4px;letter-spacing:.08em;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 16px;cursor:pointer;font-size:13px;color:var(--text2);border:none;background:none;width:100%;text-align:left;border-radius:0}
+.nav-item:hover{background:var(--bg2);color:var(--text)}
+.nav-item.active{background:var(--bg2);color:var(--text);font-weight:500}
+.nav-item i{font-size:17px}
+.main{flex:1;padding:2rem;max-width:900px}
+.page{display:none}
+.page.active{display:block}
+.page-header{margin-bottom:1.5rem}
+.page-title{font-size:20px;font-weight:600;letter-spacing:-.3px}
+.page-sub{font-size:13px;color:var(--text2);margin-top:3px}
+.grid-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.stat{background:var(--bg2);border-radius:var(--radius);padding:14px 16px}
+.stat-label{font-size:11px;color:var(--text2);margin-bottom:4px}
+.stat-val{font-size:24px;font-weight:600}
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:12px}
+.card-title{font-size:14px;font-weight:500;margin-bottom:8px}
+.card-sub{font-size:12px;color:var(--text2);margin-top:2px}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--radius)}
+.badge-region{background:var(--blue-bg);color:var(--blue-text)}
+.badge-cat{background:var(--green-bg);color:var(--green-text)}
+.badge-comp{background:var(--gray-bg);color:var(--gray-text);border:0.5px solid var(--border)}
+.comp-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+button{font-family:inherit;cursor:pointer}
+.btn{padding:7px 14px;font-size:13px;border-radius:var(--radius);border:0.5px solid var(--border2);background:transparent;color:var(--text)}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-primary:hover{opacity:.85}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-danger{color:var(--red-text);border-color:var(--red-text)}
+.btn-danger:hover{background:var(--red-bg)}
+select,input,textarea{font-family:inherit;font-size:13px;padding:7px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text);width:100%}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:12px;color:var(--text2);margin-bottom:4px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.section-box{background:var(--bg2);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.section-box-title{font-size:13px;font-weight:500;margin-bottom:10px}
+.scan-option{display:flex;align-items:center;gap:8px;padding:9px 12px;border:0.5px solid var(--border);border-radius:var(--radius);cursor:pointer;margin-bottom:6px;background:var(--bg)}
+.scan-option:hover{border-color:var(--border2);background:var(--bg2)}
+.scan-option.selected{border-color:#378ADD;background:var(--blue-bg)}
+.scan-option.selected .scan-opt-title{color:var(--blue-text)}
+.scan-opt-title{font-size:13px;font-weight:500}
+.scan-opt-sub{font-size:12px;color:var(--text2)}
+.cat-check{display:flex;align-items:center;gap:6px;padding:6px 10px;border:0.5px solid var(--border);border-radius:var(--radius);cursor:pointer;font-size:12px;background:var(--bg);color:var(--text2)}
+.cat-check.on{background:var(--green-bg);border-color:#1D9E75;color:var(--green-text)}
+.cat-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.result-card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:14px;overflow:hidden}
+.result-head{padding:12px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.result-body{padding:16px;font-size:13px;line-height:1.8;color:var(--text2);white-space:pre-wrap;word-break:break-word}
+.result-body.loading{color:var(--text3);font-style:italic}
+.tag{font-size:11px;padding:2px 8px;border-radius:var(--radius);background:var(--bg2);color:var(--text2);border:0.5px solid var(--border)}
+.tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.empty{text-align:center;padding:3rem 1rem;color:var(--text3)}
+.empty i{font-size:32px;display:block;margin-bottom:8px}
+.note-badge{font-size:11px;padding:3px 9px;border-radius:var(--radius);cursor:pointer;border:0.5px solid var(--border)}
+.note-badge.ours{background:var(--green-bg);color:var(--green-text);border-color:#1D9E75}
+.note-badge.comp{background:var(--red-bg);color:var(--red-text);border-color:#E24B4A}
+.note-badge.watch{background:var(--amber-bg);color:var(--amber-text);border-color:#BA7517}
+.note-badge.skip{background:var(--gray-bg);color:var(--gray-text)}
+.note-bar{padding:10px 16px;border-top:0.5px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fp-item{border-bottom:0.5px solid var(--border);padding:12px 0}
+.fp-item:last-child{border-bottom:none}
+.fp-name{font-size:13px;font-weight:500;margin-bottom:6px}
+.fp-feature{font-size:12px;color:var(--text2);padding:2px 0}
+.region-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.rfbtn{font-size:12px;padding:4px 12px;border-radius:20px;border:0.5px solid var(--border);background:transparent;color:var(--text2);cursor:pointer}
+.rfbtn.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.actions-row{display:flex;gap:6px;margin-top:10px}
+.divider{border:none;border-top:0.5px solid var(--border);margin:12px 0}
+@media(max-width:640px){
+  .sidebar{width:56px;min-width:56px}
+  .sidebar-brand,.nav-section,.nav-item span{display:none}
+  .nav-item{justify-content:center;padding:12px}
+  .main{padding:1rem}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-title">All Star</div>
+    <div class="sidebar-brand-sub">Market Intelligence</div>
+  </div>
+  <div class="nav-section">主菜单</div>
+  <button class="nav-item active" onclick="nav('dashboard',this)"><i class="ti ti-layout-dashboard"></i><span>看板</span></button>
+  <button class="nav-item" onclick="nav('clients',this)"><i class="ti ti-building-store"></i><span>客户库</span></button>
+  <button class="nav-item" onclick="nav('scan',this)"><i class="ti ti-radar"></i><span>上新扫描</span></button>
+  <button class="nav-item" onclick="nav('reports',this)"><i class="ti ti-file-description"></i><span>情报报告</span></button>
+  <div class="nav-section">参考</div>
+  <button class="nav-item" onclick="nav('fingerprints',this)"><i class="ti ti-fingerprint"></i><span>产品指纹库</span></button>
+  <button class="nav-item" onclick="nav('settings',this)"><i class="ti ti-key"></i><span>API设置</span></button>
+</div>
+<div class="main">
+
+<div id="page-dashboard" class="page active">
+  <div class="page-header">
+    <div class="page-title">情报看板</div>
+    <div class="page-sub">All Star Houseware — 产品设计师视角</div>
+  </div>
+  <div class="grid-stat">
+    <div class="stat"><div class="stat-label">客户总数</div><div class="stat-val" id="d-clients">25</div></div>
+    <div class="stat"><div class="stat-label">覆盖竞品</div><div class="stat-val" id="d-comps">0</div></div>
+    <div class="stat"><div class="stat-label">情报报告</div><div class="stat-val" id="d-reports">0</div></div>
+    <div class="stat"><div class="stat-label">监控品类</div><div class="stat-val">5</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">快速扫描</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+      <select id="quick-client" style="flex:1;min-width:150px"></select>
+      <select id="quick-type" style="flex:1;min-width:140px">
+        <option value="newproducts">上新产品监控</option>
+        <option value="competitor">竞品上新对比</option>
+        <option value="trend">采购方向感知</option>
+        <option value="review">评价与销售表现</option>
+      </select>
+      <button class="btn btn-primary" onclick="quickScan()"><i class="ti ti-search"></i> 开始扫描</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">最近报告</div>
+    <div id="d-recent"></div>
+  </div>
+</div>
+
+<div id="page-clients" class="page">
+  <div class="page-header">
+    <div class="page-title">客户库</div>
+    <div class="page-sub">25个客户，覆盖欧洲/澳洲/北美/南美，含竞品配对</div>
+  </div>
+  <div class="region-filter" id="region-filter"></div>
+  <div id="client-list"></div>
+</div>
+
+<div id="page-scan" class="page">
+  <div class="page-header">
+    <div class="page-title">上新扫描</div>
+    <div class="page-sub">选择扫描对象、品类和分析维度，AI联网采集情报</div>
+  </div>
+  <div class="section-box">
+    <div class="section-box-title">① 扫描对象</div>
+    <div class="form-group" style="margin-bottom:8px">
+      <label>选择客户或竞品</label>
+      <select id="scan-target"></select>
+    </div>
+    <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);cursor:pointer">
+      <input type="checkbox" id="include-comp" style="width:auto"> 同时扫描该客户的竞品
+    </label>
+  </div>
+  <div class="section-box">
+    <div class="section-box-title">② 监控品类（可多选）</div>
+    <div class="cat-grid">
+      <div class="cat-check on" data-cat="plastic" onclick="this.classList.toggle('on')"><i class="ti ti-box"></i> 塑料收纳</div>
+      <div class="cat-check on" data-cat="fabric" onclick="this.classList.toggle('on')"><i class="ti ti-shirt"></i> 缝制收纳</div>
+      <div class="cat-check on" data-cat="laundry" onclick="this.classList.toggle('on')"><i class="ti ti-wash"></i> Laundry Hamper</div>
+      <div class="cat-check on" data-cat="drawer" onclick="this.classList.toggle('on')"><i class="ti ti-layout-rows"></i> 铁木抽屉柜</div>
+      <div class="cat-check on" data-cat="vacuum" onclick="this.classList.toggle('on')"><i class="ti ti-vacuum-cleaner"></i> 真空压缩袋</div>
+    </div>
+  </div>
+  <div class="section-box">
+    <div class="section-box-title">③ 分析维度</div>
+    <div class="scan-option selected" data-mode="newproducts" onclick="selectMode(this)">
+      <div><div class="scan-opt-title">上新产品监控</div><div class="scan-opt-sub">客户最新上架了哪些相关产品，特征、价格、定位</div></div>
+    </div>
+    <div class="scan-option" data-mode="competitor" onclick="selectMode(this)">
+      <div><div class="scan-opt-title">竞品上新对比</div><div class="scan-opt-sub">与 All Star 产品的设计、功能、价格对比分析</div></div>
+    </div>
+    <div class="scan-option" data-mode="trend" onclick="selectMode(this)">
+      <div><div class="scan-opt-title">采购方向感知</div><div class="scan-opt-sub">客户整体上新趋势、品类偏好、设计方向</div></div>
+    </div>
+    <div class="scan-option" data-mode="review" onclick="selectMode(this)">
+      <div><div class="scan-opt-title">评价与销售表现</div><div class="scan-opt-sub">上架产品的用户评价、评分、热销反馈</div></div>
+    </div>
+  </div>
+  <button class="btn btn-primary" style="width:100%;padding:11px;font-size:14px" onclick="runScan()"><i class="ti ti-radar"></i> 开始情报采集</button>
+</div>
+
+<div id="page-reports" class="page">
+  <div class="page-header">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><div class="page-title">情报报告</div><div class="page-sub">所有扫描记录，支持标注归因</div></div>
+      <button class="btn btn-sm btn-danger" onclick="clearReports()"><i class="ti ti-trash"></i> 清空</button>
+    </div>
+  </div>
+  <div id="report-list"></div>
+</div>
+
+<div id="page-fingerprints" class="page">
+  <div class="page-header">
+    <div class="page-title">产品指纹库</div>
+    <div class="page-sub">基于 All Star 2026 目录册提取，用于 AI 识别相关产品</div>
+  </div>
+  <div class="card" id="fp-content"></div>
+</div>
+
+<div id="page-settings" class="page">
+  <div class="page-header">
+    <div class="page-title">API设置</div>
+    <div class="page-sub">AI 联网扫描需要 Anthropic API 密钥</div>
+  </div>
+  <div class="card">
+    <div class="form-group">
+      <label>Anthropic API Key</label>
+      <input type="password" id="api-key-input" placeholder="sk-ant-api03-...">
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" onclick="saveApiKey()"><i class="ti ti-check"></i> 保存</button>
+      <button class="btn" onclick="testApiKey()"><i class="ti ti-plug"></i> 测试连接</button>
+    </div>
+    <div id="api-status" style="font-size:12px;margin-top:10px;color:var(--text2)"></div>
+    <hr class="divider">
+    <div style="font-size:12px;color:var(--text2);line-height:1.8">
+      <div style="font-weight:500;color:var(--text);margin-bottom:4px">如何获取密钥：</div>
+      1. 访问 console.anthropic.com 并注册/登录<br>
+      2. 进入 API Keys 页面，点击 Create Key<br>
+      3. 复制以 sk-ant- 开头的密钥，粘贴到上方<br><br>
+      密钥只保存在你自己的浏览器本地（localStorage），不会上传到任何服务器。API 调用按用量计费，每次扫描成本约 $0.05~0.15。
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const CLIENTS=[
+  {id:1,name:"Primark",region:"欧洲",url:"primark.com",comps:["H&M Home","Flying Tiger","Zara Home"],notes:"快时尚家居"},
+  {id:2,name:"Woodies",region:"欧洲",url:"woodies.ie",comps:["Homebase","B&Q Ireland"],notes:"爱尔兰家居DIY"},
+  {id:3,name:"MATALAN",region:"欧洲",url:"matalan.co.uk",comps:["Dunelm","George at ASDA"],notes:"英国服饰家居"},
+  {id:4,name:"Hipercor",region:"欧洲",url:"hipercor.es",comps:["El Corte Inglés Home","IKEA ES"],notes:"西班牙超市"},
+  {id:5,name:"Croff",region:"欧洲",url:"croff.it",comps:["IKEA IT","Maisons du Monde IT"],notes:"意大利家居"},
+  {id:6,name:"Dunnes Stores",region:"欧洲",url:"dunnesstores.com",comps:["Marks & Spencer Home","Next Home IE"],notes:"爱尔兰综合零售"},
+  {id:7,name:"NKD",region:"欧洲",url:"nkd.de",comps:["Takko","KiK"],notes:"德国折扣"},
+  {id:8,name:"Dirk Rossmann (ROS)",region:"欧洲",url:"rossmann.de",comps:["dm","Müller"],notes:"德国连锁药妆"},
+  {id:9,name:"B&M France",region:"欧洲",url:"bmstores.fr",comps:["Action","Noz"],notes:"法国折扣"},
+  {id:10,name:"B&M UK",region:"欧洲",url:"bmstores.co.uk",comps:["Home Bargains","Poundland"],notes:"英国折扣"},
+  {id:11,name:"RUSTA",region:"欧洲",url:"rusta.com",comps:["JYSK","Biltema","Clas Ohlson"],notes:"瑞典家居DIY"},
+  {id:12,name:"TJ Morris",region:"欧洲",url:"tjmorris.co.uk",comps:["Home Bargains","B&M UK"],notes:"英国折扣零售"},
+  {id:13,name:"Clas Ohlson",region:"欧洲",url:"clasohlson.com",comps:["JYSK","Biltema","RUSTA"],notes:"北欧五金家居"},
+  {id:14,name:"HEMA",region:"欧洲",url:"hema.com",comps:["Tiger Stores","Flying Tiger","Action"],notes:"荷兰日用品"},
+  {id:15,name:"Bigso",region:"欧洲",url:"bigso.com",comps:["Ordning & Reda","Muji EU"],notes:"瑞典收纳文具"},
+  {id:16,name:"Ordinett",region:"欧洲",url:"ordinett.no",comps:["Clas Ohlson","IKEA NO"],notes:"挪威收纳专门店"},
+  {id:17,name:"Kmart AU",region:"澳洲",url:"kmart.com.au",comps:["Target AU","IKEA AU","Big W"],notes:"澳洲大型折扣零售"},
+  {id:18,name:"Bunnings",region:"澳洲",url:"bunnings.com.au",comps:["Mitre 10","IKEA AU"],notes:"澳洲建材家居"},
+  {id:19,name:"Big W",region:"澳洲",url:"bigw.com.au",comps:["Kmart AU","Target AU"],notes:"澳洲折扣超市"},
+  {id:20,name:"Williams Sonoma",region:"北美",url:"williams-sonoma.com",comps:["Crate & Barrel","Pottery Barn","CB2"],notes:"美国高端厨房家居"},
+  {id:21,name:"Dormify",region:"北美",url:"dormify.com",comps:["Pottery Barn Teen","Urban Outfitters Home","IKEA US"],notes:"美国大学宿舍家居"},
+  {id:22,name:"Liverpool",region:"南美",url:"liverpool.com.mx",comps:["El Palacio de Hierro","Sears MX"],notes:"墨西哥百货"},
+  {id:23,name:"Cantia",region:"南美",url:"cantia.com",comps:["Sodimac","Falabella"],notes:"南美家居"},
+  {id:24,name:"Coppel + Simple",region:"南美",url:"coppel.com",comps:["Elektra","Famsa"],notes:"墨西哥零售"},
+  {id:25,name:"Sodimac",region:"南美",url:"sodimac.com",comps:["Easy Chile","Maestro","Falabella Home"],notes:"南美建材家居"}
+];
+
+const FINGERPRINTS=[
+  {cat:"塑料收纳",skus:"3L-912/913/915, 3L-901N~904, 3L-918/920/921, 6E系列",
+   keywords:["clear shoe box","transparent storage box","stackable shoe box","magnetic lid","drop front shoe box","storage cart","under sink organizer"],
+   features:["全透明或半透明PP材质","磁扣/翻盖开门设计","可垂直叠加","侧面可视内容物","专利堆叠结构"]},
+  {cat:"缝制收纳",skus:"6Q-202/302, 4A-27~39",
+   keywords:["fabric storage box","foldable storage bin","storage ottoman","linen storage","hanging organizer","wardrobe organiser"],
+   features:["灰/米/棕麻布或无纺布面料","前开透明PVC观察窗","金属拉链或磁吸闭合","可折叠收纳","带脚款为家具级设计"]},
+  {cat:"Laundry Hamper",skus:"6L-201M, 6H-101/201A/202/301",
+   keywords:["laundry hamper","laundry basket","clothes hamper","washing basket","laundry sorter","bamboo hamper"],
+   features:["布艺包覆主体","椭圆形桶状(Luxe系列)或方形(EasySort系列)","分格sorting为差异卖点","内衬可拆洗","竹骨架结构(Luxe系列)"]},
+  {cat:"铁木抽屉柜",skus:"231001~004, 26201L~26212L",
+   keywords:["drawer chest","fabric dresser","storage dresser","chest of drawers","tall dresser","nightstand drawers","bamboo top dresser"],
+   features:["金属框架+布艺抽屉面","木质或竹质顶板","北欧风细斜腿(Dresser系列)","2~8抽多规格","灰/米/深蓝/军绿多色"]},
+  {cat:"真空压缩袋",skus:"RG-201C/203C, RG-02/03, RG-11/12, RG-28-4",
+   keywords:["vacuum storage bags","space saver bags","vacuum seal bags","compression bags","vacuum storage tote","roll up vacuum bag","hanging vacuum bag"],
+   features:["透明PE袋体","红色/橙色气阀","75%空间节省卖点","配色收纳壳套装(Space Saver Tote)","悬挂款/平铺款/滚压款多形态"]}
+];
+
+const CAT_LABELS={plastic:"塑料收纳(透明鞋盒/收纳盒/置物架)",fabric:"缝制收纳(布艺收纳盒/储物箱/储物凳)",laundry:"洗衣篮/Laundry Hamper/Laundry Basket",drawer:"铁木抽屉柜/Drawer Chest/Storage Dresser",vacuum:"真空压缩袋/Vacuum Storage Bags"};
+const MODE_LABELS={newproducts:"上新监控",competitor:"竞品对比",trend:"采购方向",review:"评价分析"};
+
+let reports=JSON.parse(localStorage.getItem('astr_reports')||'[]');
+let currentRegion="全部";
+
+function saveReports(){localStorage.setItem('astr_reports',JSON.stringify(reports));}
+
+function nav(page,btn){
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(page==='clients')renderClients();
+  if(page==='fingerprints')renderFingerprints();
+  if(page==='scan'||page==='dashboard')populateSelects();
+  if(page==='dashboard')updateDashboard();
+  if(page==='reports')renderReports();
+  if(page==='settings'){
+    const k=localStorage.getItem('astr_apikey');
+    if(k)document.getElementById('api-key-input').value=k;
+  }
+}
+
+function populateSelects(){
+  const cOpts=CLIENTS.map(c=>`<option value="client:${c.id}">${c.name} (${c.region})</option>`).join('');
+  const compOpts=CLIENTS.flatMap(c=>c.comps.map(comp=>`<option value="comp:${encodeURIComponent(comp)}:${encodeURIComponent(c.name)}">[竞品] ${comp} — ${c.name}</option>`)).join('');
+  ['scan-target'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.innerHTML=`<option value="">— 选择扫描对象 —</option>${cOpts}${compOpts}`;
+  });
+  const qc=document.getElementById('quick-client');
+  if(qc)qc.innerHTML=CLIENTS.map(c=>`<option value="client:${c.id}">${c.name}</option>`).join('');
+}
+
+function updateDashboard(){
+  document.getElementById('d-clients').textContent=CLIENTS.length;
+  document.getElementById('d-comps').textContent=CLIENTS.reduce((a,c)=>a+c.comps.length,0);
+  document.getElementById('d-reports').textContent=reports.length;
+  const el=document.getElementById('d-recent');
+  if(!reports.length){el.innerHTML='<div class="empty"><i class="ti ti-file-off"></i><div>暂无报告，前往「上新扫描」开始</div></div>';return;}
+  el.innerHTML=reports.slice(0,4).map(r=>`
+    <div style="padding:9px 0;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div>
+        <div style="font-size:13px;font-weight:500">${r.target} · ${r.mode}</div>
+        <div style="font-size:11px;color:var(--text3)">${r.time}</div>
+      </div>
+      ${r.note?`<span class="note-badge ${r.note}">${{ours:'我们供货',comp:'竞品供货',watch:'值得跟进',skip:'暂时忽略'}[r.note]}</span>`:''}
+    </div>`).join('');
+}
+
+function renderClients(){
+  const regions=['全部',...new Set(CLIENTS.map(c=>c.region))];
+  document.getElementById('region-filter').innerHTML=regions.map(r=>`<button class="rfbtn${r===currentRegion?' on':''}" onclick="filterRegion('${r}')">${r}</button>`).join('');
+  const filtered=currentRegion==='全部'?CLIENTS:CLIENTS.filter(c=>c.region===currentRegion);
+  document.getElementById('client-list').innerHTML=filtered.map(c=>`
+    <div class="card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px">
+        <div>
+          <div style="font-size:14px;font-weight:500">${c.name}</div>
+          <div class="card-sub"><i class="ti ti-world" style="font-size:11px"></i> ${c.url} · ${c.notes}</div>
+        </div>
+        <span class="badge badge-region">${c.region}</span>
+      </div>
+      <div class="comp-list">${c.comps.map(comp=>`<span class="badge badge-comp">vs ${comp}</span>`).join('')}</div>
+      <div class="actions-row">
+        <button class="btn btn-sm" onclick="goScanClient(${c.id})"><i class="ti ti-radar"></i> 扫描此客户</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterRegion(r){currentRegion=r;renderClients();}
+
+function goScanClient(id){
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-scan').classList.add('active');
+  document.querySelectorAll('.nav-item')[2].classList.add('active');
+  populateSelects();
+  setTimeout(()=>{document.getElementById('scan-target').value=`client:${id}`;},50);
+}
+
+function selectMode(el){
+  document.querySelectorAll('.scan-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function getSelectedCats(){return[...document.querySelectorAll('.cat-check.on')].map(el=>el.dataset.cat);}
+function getSelectedMode(){const s=document.querySelector('.scan-option.selected');return s?s.dataset.mode:'newproducts';}
+
+async function quickScan(){
+  const target=document.getElementById('quick-client').value;
+  const mode=document.getElementById('quick-type').value;
+  if(!target)return;
+  await doScan(target,mode,[],false);
+}
+
+async function runScan(){
+  const target=document.getElementById('scan-target').value;
+  if(!target){alert('请选择扫描对象');return;}
+  const cats=getSelectedCats();
+  if(!cats.length){alert('请至少选择一个品类');return;}
+  const mode=getSelectedMode();
+  const includeComp=document.getElementById('include-comp').checked;
+  await doScan(target,mode,cats,includeComp);
+}
+
+async function doScan(targetVal,mode,cats,includeComp){
+  let targetName='',targetType='',compContext='',clientName='';
+  if(targetVal.startsWith('client:')){
+    const id=parseInt(targetVal.split(':')[1]);
+    const c=CLIENTS.find(x=>x.id===id);
+    if(!c)return;
+    targetName=c.name;targetType='客户';clientName=c.name;
+    if(includeComp&&c.comps.length)compContext=`\n\n同时请关注该客户的竞品：${c.comps.join('、')}的上新动态，并做横向对比。`;
+  } else if(targetVal.startsWith('comp:')){
+    const parts=targetVal.split(':');
+    targetName=decodeURIComponent(parts[1]);targetType='竞品';clientName=decodeURIComponent(parts[2]);
+    compContext=`（该品牌是 All Star 客户 ${clientName} 的竞争对手）`;
+  }
+
+  const catStr=cats.length?cats.map(c=>CAT_LABELS[c]||c).join('、'):'塑料收纳、缝制收纳、洗衣篮、抽屉柜、真空压缩袋';
+
+  const prompts={
+    newproducts:`你是资深家居行业产品设计师，帮我分析「${targetName}」(${targetType})最近（2025年底至2026年）在以下品类的上新情况：${catStr}。${compContext}\n\n请按以下格式输出：\n\n【最新上新产品】\n逐条列出3-5款相关新品（按品类分组），每条包含：\n- 产品名称（客户自己的名称）\n- 材质/结构特征\n- 颜色/尺寸规格\n- 售价（当地货币）\n- 市场定位（高端/中端/大众）\n\n【设计趋势观察】\n2-3句话总结该客户近期收纳品类的设计方向偏好。\n\n【对 All Star 产品开发的启示】\n结合我们的产品特征（透明鞋盒磁吸翻盖、布艺分格洗衣篮、竹顶铁框抽屉柜等），给出1-2条具体的开发或迭代建议。`,
+    competitor:`你是家居行业竞品分析师，帮我分析「${targetName}」(${targetType})在以下品类与竞品的对比：${catStr}。${compContext}\n\n请按以下格式：\n\n【竞品上新亮点】\n列出2-4个值得关注的竞品新品，分析其差异化卖点。\n\n【与 All Star 产品对比】\n从设计、功能、价格三个维度对比（All Star优势/劣势各1-2条）。\n\n【市场空白机会】\n指出1-2个 All Star 可以切入的产品机会点。`,
+    trend:`你是家居采购趋势分析师，分析「${targetName}」(${targetType})在收纳品类的采购方向：${catStr}。${compContext}\n\n请按以下格式：\n\n【采购方向信号】\n从上新产品推断该客户近期偏好的3个方向。\n\n【价格带偏好】\n该客户目前主要落在哪个价格带？有无升级或下探迹象？\n\n【下季预判】\n预判该客户下季可能重点开发的1-2个细分方向。`,
+    review:`你是家居产品数据分析师，搜索「${targetName}」(${targetType})在以下品类的在售产品评价和销售表现：${catStr}。${compContext}\n\n请按以下格式：\n\n【热销产品表现】\n列出2-3款评价较多的产品，包含：名称、评分、评价数量、用户最常提及的优缺点。\n\n【用户痛点汇总】\n提炼用户最常抱怨的2-3个问题。\n\n【对 All Star 的改进建议】\n结合用户痛点，给出1-2条我们产品可以针对性改进的方向。`
+  };
+
+  const rid=Date.now();
+  const newReport={id:rid,target:targetName,targetType,clientName,mode:MODE_LABELS[mode]||mode,cats:catStr.substring(0,30)+'...',time:new Date().toLocaleString('zh-CN'),content:null,loading:true,note:null};
+  reports.unshift(newReport);
+  saveReports();updateDashboard();
+  nav('reports',document.querySelectorAll('.nav-item')[3]);
+  renderReports();
+
+  try{
+    const apiKey=localStorage.getItem('astr_apikey')||'';
+    if(!apiKey){
+      newReport.content='请先设置 API 密钥：点击左侧菜单底部「API设置」，粘贴你的 Anthropic API Key（在 console.anthropic.com 获取）。';
+      newReport.loading=false;
+      saveReports();updateDashboard();renderReports();
+      return;
+    }
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':apiKey,
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        tools:[{type:'web_search_20250305',name:'web_search'}],
+        messages:[{role:'user',content:prompts[mode]||prompts.newproducts}]
+      })
+    });
+    const data=await resp.json();
+    const text=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n');
+    newReport.content=text||'未获取到有效内容，请稍后重试。';
+    newReport.loading=false;
+  }catch(e){
+    newReport.content='请求失败：'+e.message;
+    newReport.loading=false;
+  }
+  saveReports();updateDashboard();renderReports();
+}
+
+function setNote(id,note){
+  const r=reports.find(x=>x.id===id);
+  if(r){r.note=r.note===note?null:note;saveReports();renderReports();}
+}
+
+function deleteReport(id){reports=reports.filter(x=>x.id!==id);saveReports();renderReports();updateDashboard();}
+
+function clearReports(){
+  if(!confirm('确定清空所有情报报告？'))return;
+  reports=[];saveReports();renderReports();updateDashboard();
+}
+
+function renderReports(){
+  const el=document.getElementById('report-list');
+  if(!reports.length){el.innerHTML='<div class="empty"><i class="ti ti-file-off"></i><div>暂无报告，前往「上新扫描」开始采集</div></div>';return;}
+  el.innerHTML=reports.map(r=>`
+    <div class="result-card">
+      <div class="result-head">
+        <div>
+          <div style="font-size:14px;font-weight:500">${r.targetType==='竞品'?'[竞品] ':''}${r.target} · ${r.mode}</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px">${r.clientName!==r.target?'关联：'+r.clientName+' · ':''}${r.time}</div>
+          <div class="tag-row">
+            <span class="tag">${r.cats}</span>
+            ${r.note?`<span class="note-badge ${r.note}">${{ours:'我们供货',comp:'竞品供货',watch:'值得跟进',skip:'暂时忽略'}[r.note]}</span>`:''}
+          </div>
+        </div>
+        <button class="btn btn-sm btn-danger" onclick="deleteReport(${r.id})" aria-label="删除"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="result-body${r.loading?' loading':''}">${r.loading?'⏳ AI 正在联网搜索分析，请稍候...':esc(r.content)}</div>
+      ${!r.loading?`<div class="note-bar">
+        <span style="font-size:12px;color:var(--text3)">标注：</span>
+        <span class="note-badge ours" onclick="setNote(${r.id},'ours')" style="cursor:pointer">我们供货</span>
+        <span class="note-badge comp" onclick="setNote(${r.id},'comp')" style="cursor:pointer">竞品供货</span>
+        <span class="note-badge watch" onclick="setNote(${r.id},'watch')" style="cursor:pointer">值得跟进</span>
+        <span class="note-badge skip" onclick="setNote(${r.id},'skip')" style="cursor:pointer">暂时忽略</span>
+      </div>`:''}
+    </div>`).join('');
+}
+
+function renderFingerprints(){
+  document.getElementById('fp-content').innerHTML=FINGERPRINTS.map(fp=>`
+    <div class="fp-item">
+      <div class="fp-name"><span class="badge badge-cat">${fp.cat}</span> <span style="font-size:11px;color:var(--text3);margin-left:6px">${fp.skus}</span></div>
+      <div style="margin:6px 0;display:flex;flex-wrap:wrap;gap:4px">${fp.keywords.map(k=>`<span class="tag">${k}</span>`).join('')}</div>
+      ${fp.features.map(f=>`<div class="fp-feature"><i class="ti ti-check" style="font-size:11px;color:#1D9E75"></i> ${f}</div>`).join('')}
+    </div>`).join('');
+}
+
+function esc(str){return(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function saveApiKey(){
+  const v=document.getElementById('api-key-input').value.trim();
+  if(!v){alert('请输入密钥');return;}
+  localStorage.setItem('astr_apikey',v);
+  document.getElementById('api-status').textContent='✓ 密钥已保存在本地浏览器';
+}
+
+async function testApiKey(){
+  const key=localStorage.getItem('astr_apikey')||document.getElementById('api-key-input').value.trim();
+  const st=document.getElementById('api-status');
+  if(!key){st.textContent='请先输入并保存密钥';return;}
+  st.textContent='测试中...';
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:10,messages:[{role:'user',content:'hi'}]})
+    });
+    if(r.ok){st.textContent='✓ 连接成功，可以开始扫描了';}
+    else{const e=await r.json();st.textContent='✗ 连接失败：'+(e.error&&e.error.message||r.status);}
+  }catch(e){st.textContent='✗ 网络错误：'+e.message;}
+}
+
+populateSelects();
+updateDashboard();
+</script>
+</body>
+</html>
